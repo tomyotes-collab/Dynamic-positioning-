@@ -1,0 +1,403 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anchor and Angle</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f4ef; --panel:#ffffff; --ink:#18202b; --muted:#5b6473; --line:#dfe0d8; --chip:#ecede6;
+  --brand:#0f6b5c; --brand-ink:#ffffff; --ok:#14804f; --ok-bg:#e2f4ea; --bad:#b93636; --bad-bg:#fbe8e8; --sel:#e8962e;
+  --a1:#1f7a55; --a2:#b5651d; --a3:#6a4bb5; --a4:#1d63b5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111513; --panel:#1a201d; --ink:#ecf1ee; --muted:#a2aba6; --line:#2c3430; --chip:#232b27;
+    --brand:#5cc7b0; --brand-ink:#0f1513; --ok:#4fd39a; --ok-bg:#12301f; --bad:#ff8080; --bad-bg:#3a1717; --sel:#f5b85c;
+    --a1:#5fd19e; --a2:#f0a35e; --a3:#b49af0; --a4:#6fb0f5;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111513; --panel:#1a201d; --ink:#ecf1ee; --muted:#a2aba6; --line:#2c3430; --chip:#232b27;
+  --brand:#5cc7b0; --brand-ink:#0f1513; --ok:#4fd39a; --ok-bg:#12301f; --bad:#ff8080; --bad-bg:#3a1717; --sel:#f5b85c;
+  --a1:#5fd19e; --a2:#f0a35e; --a3:#b49af0; --a4:#6fb0f5;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
+header h1{margin:0;font-size:22px;font-weight:800}
+header .sub{color:var(--muted);font-size:13px}
+.spacer{flex:1}
+.timer{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px;flex-wrap:wrap}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;min-width:62px;text-align:center}
+.timer .t.low{color:var(--bad)}
+.timer button{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:4px 8px;font-size:13px;font-weight:600}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+nav.tabs button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h2{font-size:20px;margin:0 0 6px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.flow div{background:var(--chip);border-radius:12px;padding:12px}
+.flow b{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:820px){.g2,.g4{grid-template-columns:1fr}}
+.anchor{border-radius:12px;padding:12px;border:1px solid var(--line);border-top:5px solid var(--a1);background:var(--panel)}
+.anchor b{display:block}
+.anchor span{font-size:13px;color:var(--muted)}
+.analogy{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
+@media (max-width:820px){.analogy{grid-template-columns:1fr}}
+.analogy div{background:var(--chip);border-radius:10px;padding:10px;font-size:14px}
+.persona{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);font-size:13px}
+.persona .code{font-weight:800;color:var(--brand);font-size:13px}
+.persona .nm{font-weight:700;font-size:15px}
+.persona .q{font-style:italic;margin:6px 0}
+.persona dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
+.persona dt{color:var(--muted)}
+.persona dd{margin:0}
+/* matching */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.pairs{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:8px}
+.item{text-align:left;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:14px;width:100%}
+.item small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.item .an{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:2px 8px;margin-bottom:4px}
+.item.sel{border-color:var(--sel);box-shadow:0 0 0 3px color-mix(in srgb,var(--sel) 35%,transparent)}
+.item.target.ready{border-style:dashed;border-color:var(--sel)}
+.item .lk{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--chip)}
+.item.right{border-color:var(--ok);background:var(--ok-bg)}
+.item.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.why{font-size:13px;margin-top:6px}
+.result{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--chip);font-size:14px}
+.result.good{background:var(--ok-bg)}
+.score{font-size:28px;font-weight:800}
+.instr{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lock{max-width:360px}
+.lock input{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);margin:8px 0}
+.hide{display:none}
+.key{font-size:15px;font-weight:700;background:var(--ok-bg);border-radius:12px;padding:12px 14px;margin-top:12px}
+details summary{cursor:pointer;font-weight:600;color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Anchor and Angle: VinFast dynamic positioning</h1>
+    <div class="sub">Module 6 · Pair-and-match version · 15 minutes</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="timer" aria-label="Round timer">
+    <span class="t" id="tm">5:00</span>
+    <button data-min="2">2</button><button data-min="4">4</button><button data-min="5">5</button>
+    <button id="tgo">Start</button><button id="trs">Reset</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="brief" class="on">Brief</button>
+  <button data-tab="r1">Round 1 · Angle Match</button>
+  <button data-tab="r2">Round 2 · Anchor Check</button>
+  <button data-tab="r3">Round 3 · Anchor or Pillar?</button>
+  <button data-tab="deb">Debrief</button>
+  <button data-tab="key">Lecturer key 🔒</button>
+</nav>
+
+<!-- BRIEF -->
+<section id="brief">
+  <div class="card" style="margin-bottom:12px">
+    <h2>Dynamic positioning in one line</h2>
+    <p>The brand keeps its <b>anchors</b> fixed (the promise it makes to everyone) and changes the <b>angle</b> (how each segment hears that promise). Digital channels and data let brands test and switch angles quickly. AI can help, but isn't required.</p>
+    <div class="flow">
+      <div><b>2 min</b>Brief</div>
+      <div><b>5 min · Round 1</b>Match 8 angles to the 4 persona cards</div>
+      <div><b>4 min · Round 2</b>Spot angles that drift from their anchor</div>
+      <div><b>2 min · Round 3</b>Anchor, angle, pillar or content angle?</div>
+      <div><b>2 min</b>Debrief</div>
+    </div>
+    <p class="muted" style="margin:0">Work in pairs on one device. One person reads aloud, the other taps. Agree before you lock in a match.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <h3>Think of it like a Hà Nội tour guide</h3>
+    <p style="font-size:14px">Every guide must show Hoàn Kiếm Lake and the Old Quarter: those are the <b>anchors</b>. Each guide tells it differently for their group: that's the <b>angle</b>. A guide can choose which landmark to lead with, but can't invent a new one or deny an existing one.</p>
+    <div class="analogy">
+      <div><b>Family guide:</b> flat, shady paths around the lake, a short walk to the Old Quarter. Easy with kids.</div>
+      <div><b>History guide:</b> each Old Quarter street tells the story of a trade, from silk to herbs.</div>
+      <div><b>Budget guide:</b> coffee by the lake and street food cost less than one taxi ride.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <h3>VinFast's four anchors: the promise to every rider</h3>
+    <div class="g4" id="anchors"></div>
+  </div>
+
+  <div class="card">
+    <h3>The four persona cards</h3>
+    <p class="muted" style="font-size:14px">Read the main benefit first, then one other detail. Segment names are hidden on purpose.</p>
+    <div class="g4" id="personas"></div>
+    <div class="row" style="margin-top:12px">
+      <label class="muted" for="team">Pair name</label>
+      <input id="team" maxlength="30" placeholder="e.g. Pair 5" style="padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)">
+      <button class="btn primary" data-goto="r1">Start Round 1</button>
+    </div>
+  </div>
+</section>
+
+<!-- R1 -->
+<section id="r1" class="hide">
+  <div class="card" style="margin-bottom:12px">
+    <h2>Round 1 · Angle Match (5 minutes)</h2>
+    <p style="margin:0">Each angle below was written for one persona. The anchor stays the same; only the angle changes. <b>Tap an angle, then tap the persona it was written for.</b> Each persona gets two angles.</p>
+    <div class="instr"><b>Tip:</b> look for a card detail hidden in the sentence: a quote, a number, a search term or a way of living.</div>
+  </div>
+  <div class="pairs"><div class="col" id="r1l"></div><div class="col" id="r1r"></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn primary" id="chk1">Check our matches</button><button class="btn" id="clr1">Clear</button></div>
+  <div id="res1"></div>
+</section>
+
+<!-- R2 -->
+<section id="r2" class="hide">
+  <div class="card" style="margin-bottom:12px">
+    <h2>Round 2 · Anchor Check (4 minutes)</h2>
+    <p style="margin:0">A good angle stays <b>inside</b> its anchor. These five angles were written by another class. <b>Tap an angle, then tap the verdict that fits it.</b> Each verdict is used once.</p>
+    <div class="instr"><b>Watch for drift:</b> "low cost" can slide into "cheap", which sounds like low quality and breaks the "modern design and technology" anchor.</div>
+  </div>
+  <div class="pairs"><div class="col" id="r2l"></div><div class="col" id="r2r"></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn primary" id="chk2">Check our matches</button><button class="btn" id="clr2">Clear</button></div>
+  <div id="res2"></div>
+</section>
+
+<!-- R3 -->
+<section id="r3" class="hide">
+  <div class="card" style="margin-bottom:12px">
+    <h2>Round 3 · Anchor or Pillar? (2 minutes)</h2>
+    <p style="margin:0">You met content pillars and content angles in Digital Content Creation. Same structure, different level of decision. <b>Tap a VinFast example, then tap the term it shows.</b></p>
+    <div class="instr">An <b>anchor</b> is what the brand promises. A <b>pillar</b> is what the brand publishes about. An <b>angle</b>, in both cases, is a way of telling it to a particular audience.</div>
+  </div>
+  <div class="pairs"><div class="col" id="r3l"></div><div class="col" id="r3r"></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn primary" id="chk3">Check our matches</button><button class="btn" id="clr3">Clear</button></div>
+  <div id="res3"></div>
+</section>
+
+<!-- DEBRIEF -->
+<section id="deb" class="hide">
+  <div class="card">
+    <h2>Debrief</h2>
+    <p class="muted" id="teamline"></p>
+    <div class="flow" id="scores"></div>
+    <h3>Discuss</h3>
+    <ol>
+      <li>Which persona was hardest to match, and which detail gave it away?</li>
+      <li>"Low cost to ride" appeared for both Tuấn and Quân. How did the angle change, and why?</li>
+      <li>If VinFast dropped "safety and reliability" for performance fans only, would that still be dynamic positioning? (No: changing the anchor is repositioning.)</li>
+      <li>Phúc's card has no link to low running cost. Why is "weak fit" a better answer than forcing an angle?</li>
+    </ol>
+    <div class="key">The promise stays the same; the way it is told changes for each customer.</div>
+  </div>
+</section>
+
+<!-- KEY -->
+<section id="key" class="hide">
+  <div class="card lock" id="lock">
+    <h2>Lecturer key</h2>
+    <p class="muted">Enter the passcode to see answers and teaching notes.</p>
+    <input id="pw" type="password" placeholder="Passcode" autocomplete="off">
+    <button class="btn primary" id="pwgo">Unlock</button>
+    <p class="muted hide" id="pwbad" style="margin-top:8px">That passcode isn't right.</p>
+  </div>
+  <div id="keybody" class="hide"></div>
+</section>
+</div>
+
+<script>
+/* ---------- Data ---------- */
+const ANCH = {
+  clean:{n:"Clean everyday mobility", d:"Zero tailpipe emissions", c:"var(--a1)"},
+  cost:{n:"Low cost to ride", d:"Lower running cost than petrol", c:"var(--a2)"},
+  tech:{n:"Modern design and technology", d:"Up-to-date looks and app features", c:"var(--a3)"},
+  safe:{n:"Safety and reliability", d:"Starts easily, stops predictably, dependable every day", c:"var(--a4)"}
+};
+const P = [
+  {code:22, name:"Tuấn, 45", seg:"Lowest-Cost Commuters", job:"Small-shop trader · HCMC · 10–14m VND/month", benefit:"I want the lowest running cost for daily deliveries.", also:"Carrying capacity, durability", ride:"Petrol bike, about 60 km a day, often carrying goods", home:"Charges at home", where:"Zalo groups · buys at a dealer", quote:"My petrol bill used to eat my profit every week."},
+  {code:16, name:"Phúc, 42", seg:"Style and Technology Buyers", job:"Business owner · Hà Nội · about 40m VND/month", benefit:"I want a second vehicle that looks good when parked.", also:"Comfort, prestige", ride:"A car is his main vehicle; this bike is for about 10 km a day", home:"Family with school-age children, charges at home", where:"Facebook, Instagram · buys at a showroom", quote:"I want my second vehicle to be something I'm proud to park."},
+  {code:18, name:"Quân, 25", seg:"Performance Enthusiasts", job:"Gamer and motorsport fan · HCMC · about 15m VND/month", benefit:"I'd rather ride something fast than something sensible.", also:"Top speed, excitement", ride:"Petrol bike, about 30 km a week", home:"Lives with parents, charges at home", where:"TikTok, YouTube Shorts · buys on the official app", quote:"I'd rather ride something fast than something sensible."},
+  {code:21, name:"Thành, 40", seg:"Ease and Safety for Families", job:"Father of two · Hà Nội · about 16m VND/month", benefit:"I want my family to use the bike without me having to explain everything.", also:"Reliability, brake safety", ride:"Petrol scooter, about 25 km a day", home:"Family with two children, charges at home", where:"Family YouTube reviews, Zalo · buys at a dealer", quote:"I want my family to use the bike without me having to explain everything."}
+];
+const R1 = [
+  {id:"a", a:"cost", t:"Charge overnight at home and stop watching fuel eat your shop's profit every week.", ans:"22", why:"Tuấn's quote: his petrol bill “used to eat my profit every week”."},
+  {id:"b", a:"safe", t:"Starts every morning and keeps going through 60 km of deliveries, loaded with goods.", ans:"22", why:"Tuấn rides about 60 km a day carrying goods, and values durability."},
+  {id:"c", a:"tech", t:"A second vehicle you'll be proud to park beside the car.", ans:"16", why:"Phúc's quote and main benefit: a second vehicle he's proud to park."},
+  {id:"d", a:"clean", t:"Short city trips with zero fumes: a cleaner second vehicle for a modern Hà Nội business owner.", ans:"16", why:"Phúc is a business owner in Hà Nội; this bike is his second vehicle for short trips."},
+  {id:"e", a:"cost", t:"Spend your money on speed, not on petrol.", ans:"18", why:"Quân wants something fast; the cost saving is told as more money for excitement, not as thrift."},
+  {id:"f", a:"tech", t:"Instant power, ride stats in the app, and a look built for your TikTok feed.", ans:"18", why:"Quân values top speed and excitement, and lives on TikTok and YouTube Shorts."},
+  {id:"g", a:"safe", t:"Simple controls and predictable brakes, so everyone at home can ride it without a lesson from you.", ans:"21", why:"Thành's quote: his family should use it “without me having to explain everything”. He values brake safety."},
+  {id:"h", a:"clean", t:"No exhaust fumes near your children on the ride to school.", ans:"21", why:"Thành is a father of two who rides about 25 km a day; the clean anchor is told through his children's health. (An inferred link: the card doesn't mention fumes.)"}
+];
+const R2 = [
+  {id:"a", a:"cost", t:"The cheapest, most basic bike on the market. No extras, no frills.", ans:"drift", why:"“Low cost to ride” has slid into “cheap”. It makes the bike sound stripped-down, which contradicts the “modern design and technology” anchor."},
+  {id:"b", a:"safe", for:"Card 18 · Quân", t:"Hit top speed and leave everyone behind.", ans:"wrong", why:"Written under “safety and reliability”, but it sells speed instead. A safety angle for Quân would be about control: strong brakes so he can enjoy the power safely."},
+  {id:"c", a:"tech", for:"Card 22 · Tuấn", t:"[No angle written] Tuấn's card has no design or app clue.", ans:"weak", why:"Not every anchor fits every persona strongly. Saying “weak fit” is a useful finding. Forcing a design angle for Tuấn would sound fake."},
+  {id:"d", a:"clean", for:"Card 21 · Thành", t:"No exhaust fumes near your children on the ride to school.", ans:"good", why:"It stays inside the clean anchor and connects it to something Thành cares about: his children."},
+  {id:"e", a:"safe", for:"Performance fans", t:"For riders like you, VinFast is a racing brand now. Forget everyday dependability.", ans:"repo", why:"It drops the “safety and reliability” anchor for one group. Changing the promise is repositioning, not dynamic positioning."}
+];
+const R2T = [
+  {v:"good", t:"Stays inside its anchor"},
+  {v:"drift", t:"Drifts: sounds cheap and breaks another anchor"},
+  {v:"wrong", t:"Sells a different promise from its own anchor"},
+  {v:"weak", t:"Weak fit: better to say so than force it"},
+  {v:"repo", t:"Changes the anchor: that's repositioning"}
+];
+const R3 = [
+  {id:"a", t:"“Safety and reliability”", s:"Said to every rider, every campaign", ans:"anchor", why:"A fixed promise at strategy level. It should not change between campaigns."},
+  {id:"b", t:"“The bike your kids can ride and you can trust”", s:"Written for families", ans:"pangle", why:"How one segment (families) hears the safety anchor."},
+  {id:"c", t:"“Family safety tips for school-run riders”", s:"A theme VinFast posts about regularly", ans:"pillar", why:"A recurring publishing theme. It can change between campaigns, unlike an anchor."},
+  {id:"d", t:"A 30-second video on checking brakes before the school run", s:"One specific post", ans:"cangle", why:"The hook, format and channel for one post within the family safety pillar."}
+];
+const R3T = [
+  {v:"anchor", t:"Positioning anchor: the brand's fixed promise"},
+  {v:"pangle", t:"Positioning angle: how one segment hears the anchor"},
+  {v:"pillar", t:"Content pillar: a recurring theme the brand publishes about"},
+  {v:"cangle", t:"Content angle: how one post tells a pillar's story"}
+];
+
+/* ---------- Helpers and state ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const K = "anchor-angle-v1";
+let st = {team:"", p1:{}, p2:{}, p3:{}, s1:null, s2:null, s3:null};
+try { const v = JSON.parse(localStorage.getItem(K)||"null"); if (v && typeof v==="object") st = Object.assign(st, v); } catch {}
+function save(){ try { localStorage.setItem(K, JSON.stringify(st)); } catch {} }
+const anTag = a => `<span class="an" style="background:${ANCH[a].c}">Anchor: ${esc(ANCH[a].n)}</span>`;
+
+/* ---------- Brief ---------- */
+$("anchors").innerHTML = Object.values(ANCH).map(a=>`<div class="anchor" style="border-top-color:${a.c}"><b>${esc(a.n)}</b><span>${esc(a.d)}</span></div>`).join("");
+$("personas").innerHTML = P.map(p=>`<div class="persona"><div class="code">CARD ${p.code}</div><div class="nm">${esc(p.name)}</div><div class="muted">${esc(p.job)}</div><div class="q">“${esc(p.benefit)}”</div><dl><dt>Values</dt><dd>${esc(p.also)}</dd><dt>Rides</dt><dd>${esc(p.ride)}</dd><dt>Home</dt><dd>${esc(p.home)}</dd><dt>Where</dt><dd>${esc(p.where)}</dd></dl></div>`).join("");
+$("team").value = st.team||"";
+$("team").addEventListener("input", e=>{ st.team=e.target.value.slice(0,30); save(); });
+
+/* ---------- Tabs ---------- */
+function show(tab){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===tab));
+  ["brief","r1","r2","r3","deb","key"].forEach(t=>$(t).classList.toggle("hide", t!==tab));
+  if (tab==="deb") renderDeb();
+  const m = {brief:2,r1:5,r2:4,r3:2,deb:2}[tab]; if (m) setTimer(m);
+  window.scrollTo(0,0);
+}
+$("tabs").addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) show(b.dataset.tab); });
+document.addEventListener("click", e=>{ const g=e.target.closest("[data-goto]"); if(g) show(g.dataset.goto); });
+
+/* ---------- Timer ---------- */
+let left=300, run=null, lastMin=5;
+function drawT(){ $("tm").textContent = Math.floor(left/60)+":"+String(left%60).padStart(2,"0"); $("tm").classList.toggle("low", left<=30); }
+function setTimer(m){ lastMin=m; clearInterval(run); run=null; left=m*60; $("tgo").textContent="Start"; drawT(); }
+$("tgo").onclick=()=>{ if(run){clearInterval(run);run=null;$("tgo").textContent="Start";return;} run=setInterval(()=>{ if(left>0){left--;drawT();} if(left===0){clearInterval(run);run=null;$("tgo").textContent="Start";} },1000); $("tgo").textContent="Pause"; };
+$("trs").onclick=()=>setTimer(lastMin);
+document.querySelectorAll(".timer [data-min]").forEach(b=>b.onclick=()=>setTimer(+b.dataset.min));
+
+/* ---------- Generic pair round ---------- */
+function pairRound(cfg){
+  let selL=null, checked=false;
+  function render(){
+    const links = st[cfg.key];
+    $(cfg.L).innerHTML = cfg.left.map(it=>{
+      const v = links[it.id];
+      let cls="item"; if(selL===it.id) cls+=" sel";
+      if(checked) cls += (v!==undefined && v===it.ans) ? " right" : " wrong";
+      const lk = v!==undefined ? `<span class="lk">→ ${esc(cfg.short(v))}</span>` : "";
+      const why = checked ? `<div class="why"><b>${v===it.ans?"Correct.":"Answer: "+esc(cfg.short(it.ans))+"."}</b> ${esc(it.why)}</div>` : "";
+      return `<button class="item" data-l="${it.id}" ${''}><span style="display:none"></span>${it.a?anTag(it.a):""}${it.for?`<small style="margin:0 0 4px">For ${esc(it.for)}</small>`:""}<div>${esc(it.t)}</div>${it.s?`<small>${esc(it.s)}</small>`:""}${lk}${why}</button>`.replace('class="item"', `class="${cls}"`);
+    }).join("");
+    $(cfg.R).innerHTML = cfg.right.map(r=>{
+      const n = Object.values(links).filter(x=>x===r.v).length;
+      const badge = n ? `<span class="lk">${cfg.unique?"used":n+" matched"}</span>` : "";
+      return `<button class="item target${selL!==null?" ready":""}" data-r="${esc(r.v)}">${r.html||esc(r.t)}${badge}</button>`;
+    }).join("");
+  }
+  $(cfg.L).addEventListener("click", e=>{ const b=e.target.closest("[data-l]"); if(!b) return; selL = selL===b.dataset.l?null:b.dataset.l; checked=false; $(cfg.res).innerHTML=""; render(); });
+  $(cfg.R).addEventListener("click", e=>{
+    const b=e.target.closest("[data-r]"); if(!b||selL===null) return;
+    const v=b.dataset.r, links=st[cfg.key];
+    if (cfg.unique) Object.keys(links).forEach(k=>{ if(links[k]===v) delete links[k]; });
+    links[selL]=v; selL=null; checked=false; $(cfg.res).innerHTML=""; save(); render();
+  });
+  $(cfg.clr).onclick=()=>{ st[cfg.key]={}; st[cfg.score]=null; selL=null; checked=false; $(cfg.res).innerHTML=""; save(); render(); };
+  $(cfg.chk).onclick=()=>{
+    checked=true;
+    const ok = cfg.left.filter(it=>st[cfg.key][it.id]===it.ans).length;
+    st[cfg.score]=ok; save(); render();
+    $(cfg.res).innerHTML = `<div class="result${ok===cfg.left.length?" good":""}"><div class="score">${ok} / ${cfg.left.length}</div><p>Each item now shows why. Read the red ones together.</p><button class="btn" data-goto="${cfg.next}">${cfg.nextLabel}</button></div>`;
+  };
+  render();
+}
+const pShort = c => { const p=P.find(x=>String(x.code)===String(c)); return p ? "Card "+p.code+" · "+p.name.split(",")[0] : c; };
+pairRound({key:"p1", score:"s1", L:"r1l", R:"r1r", res:"res1", chk:"chk1", clr:"clr1", next:"r2", nextLabel:"Go to Round 2", unique:false,
+  left:R1, right:P.map(p=>({v:String(p.code), html:`<b>CARD ${p.code} · ${esc(p.name)}</b><small>${esc(p.job)}</small><small><i>“${esc(p.quote)}”</i></small>`})), short:pShort});
+pairRound({key:"p2", score:"s2", L:"r2l", R:"r2r", res:"res2", chk:"chk2", clr:"clr2", next:"r3", nextLabel:"Go to Round 3", unique:true,
+  left:R2, right:R2T, short:v=>R2T.find(x=>x.v===v).t.split(":")[0]});
+pairRound({key:"p3", score:"s3", L:"r3l", R:"r3r", res:"res3", chk:"chk3", clr:"clr3", next:"deb", nextLabel:"Go to Debrief", unique:true,
+  left:R3, right:R3T, short:v=>R3T.find(x=>x.v===v).t.split(":")[0]});
+
+/* ---------- Debrief ---------- */
+function renderDeb(){
+  $("teamline").textContent = st.team ? "Scores for "+st.team : "Scores for this device";
+  const f=(v,m)=> v===null||v===undefined ? "not checked" : v+" / "+m;
+  const tot=(st.s1||0)+(st.s2||0)+(st.s3||0);
+  $("scores").innerHTML = `<div><b>Round 1</b>${f(st.s1,8)}</div><div><b>Round 2</b>${f(st.s2,5)}</div><div><b>Round 3</b>${f(st.s3,4)}</div><div><b>Total</b>${tot} / 17</div>`;
+}
+
+/* ---------- Lecturer key ---------- */
+function unlock(){
+  if ($("pw").value.trim()!=="DMSP2026"){ $("pwbad").classList.remove("hide"); return; }
+  $("lock").classList.add("hide"); $("keybody").classList.remove("hide");
+  const segs = P.map(p=>`<tr><td>Card ${p.code} · ${esc(p.name)}</td><td>${esc(p.seg)}</td></tr>`).join("");
+  const r1 = R1.map(i=>`<tr><td>${esc(ANCH[i.a].n)}</td><td>${esc(i.t)}</td><td>${esc(pShort(i.ans))}</td></tr>`).join("");
+  const r2 = R2.map(i=>`<tr><td>${esc(i.t)}</td><td>${esc(R2T.find(x=>x.v===i.ans).t)}</td></tr>`).join("");
+  const r3 = R3.map(i=>`<tr><td>${esc(i.t)}</td><td>${esc(R3T.find(x=>x.v===i.ans).t.split(":")[0])}</td></tr>`).join("");
+  $("keybody").innerHTML = `
+  <div class="card" style="margin-bottom:12px"><h2>Running it in 15 minutes</h2>
+    <ol>
+      <li><b>2 min, Brief:</b> walk through the tour guide analogy and the four anchors. Pairs read the persona cards.</li>
+      <li><b>5 min, Round 1:</b> replaces writing eight angles. Students still practise reading card details to see why each angle fits one persona.</li>
+      <li><b>4 min, Round 2:</b> replaces the class vote and anchor check. It covers drift, a wrong anchor, weak fit and repositioning in one round.</li>
+      <li><b>2 min, Round 3:</b> replaces the pillar vs anchor discussion slides.</li>
+      <li><b>2 min, Debrief:</b> pairs call out totals; take one or two questions; finish on the key line.</li>
+    </ol>
+    <p class="muted">Scores save on each device only. If you have extra time, ask each pair to write one new angle for Phúc using the "safety and reliability" anchor.</p>
+  </div>
+  <div class="card" style="margin-bottom:12px"><h2>Segments behind the cards</h2><p class="muted">Reveal these only in the debrief.</p><table><tr><th>Card</th><th>Segment</th></tr>${segs}</table></div>
+  <div class="card" style="margin-bottom:12px"><h2>Round 1 answers</h2><table><tr><th>Anchor</th><th>Angle</th><th>Persona</th></tr>${r1}</table>
+    <p class="muted" style="margin-top:8px">Point out that each anchor appears twice, for two different personas. That is dynamic positioning: same anchor, different angle.</p></div>
+  <div class="card" style="margin-bottom:12px"><h2>Round 2 answers</h2><table><tr><th>Angle</th><th>Verdict</th></tr>${r2}</table></div>
+  <div class="card" style="margin-bottom:12px"><h2>Round 3 answers</h2><table><tr><th>Example</th><th>Term</th></tr>${r3}</table>
+    <p class="muted" style="margin-top:8px">Content pillars and content angles are practitioner terms from content marketing, not textbook definitions. Present them as a comparison.</p></div>
+  <div class="card"><h2>Notes</h2><ul>
+    <li>Persona details come from your four cards (22, 16, 18, 21). The eight angles were written for this version; the clean-mobility angle for Thành is an inferred link, which students can discuss.</li>
+    <li>In your original deck, the table titles on the "Content Pillars vs. Positioning Anchors" and "Content Angles vs. Positioning Angles" slides appear swapped. Check them before class.</li>
+  </ul></div>`;
+}
+$("pwgo").onclick=unlock;
+$("pw").addEventListener("keydown", e=>{ if(e.key==="Enter") unlock(); });
+setTimer(2);
+</script>
+</body>
+</html>
+
+</body></html>
